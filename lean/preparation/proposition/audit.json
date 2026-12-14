@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "左端点 m 被排除，右端点 m+ℓ 可用。ℓ=0 时，任一有效索引都无法同时满足两个端点条件。",
+      "clause": "matching",
+      "conclusion": "m < a i 与 a i ≤ m + len 逐项表达左开右闭。a i > m ≥ 1 时，自然数值域包含全部可用整数。",
+      "definitions": "Fin n 的索引值加一双射到 1 至 n，Function.Injective a 恰好要求分配给不同除数的倍数两两不同。",
+      "dependencies": "只用 Mathlib 的自然数整除、有限索引及函数单射。匹配定义没有调用另一题的定理或外部证明。",
+      "hypotheses": "双语题面和原刊均取正整数 n、m。实际平均项的起点从 1 开始，且总命题只检验 n≥2。",
+      "nonvacuity": "对每个所用 n、m，可令第 k 个倍数为 k(m+1)。这些倍数互异，长度 n(m+1) 足以容纳它们。",
+      "quantifiers": "给定 n、m、ℓ 后先存在同一个整组匹配 a，再对每个 Fin n 索引同时要求端点关系及整除。",
+      "scope_and_credit": "左开右闭约定来自两位作者 1980 年原刊第 147 页。固定 E711 文件用开区间，整数最短长度相应多一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n>0 时任一匹配占区间内 n 个整数位置，故可行 ℓ≥n。写成非负整数不会令零长度成为候选解。",
+      "clause": "minimum",
+      "conclusion": "所得 f n m 同时有长度为该值的完整匹配，且不超过任何可行长度，正是原文的 least integer。",
+      "definitions": "可行长度是 hasMatching n m len 成立的自然数集合，非空子集的自然数下确界是其中最小元。",
+      "dependencies": "sInf 采用 Mathlib 的自然数序结构。这里的最短性来自自然数良序和显式可行构造。",
+      "hypotheses": "固定 n、m 后以 n(m+1) 为可行长度，并以自然数零为下界，保证下确界取到实际可行长度。",
+      "nonvacuity": "令 k 在 1 至 n 遍历，k(m+1) 大于 m，且不超过 n(m+1)≤m+n(m+1)。因此每个求最小的集合均非空。",
+      "quantifiers": "每对 n、m 各自对全部自然数长度取下确界。不同起点可有不同的最短长度和不同的匹配元组。",
+      "scope_and_credit": "f(n,m) 的长度定义出自原刊第 147 页。原刊另用 f(n) 表示对角起点处的右端点，此处按 f(n,m) 求平均。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "从 m+L(n) 后的倍数减去 L(n) 仍大于 m，故自然数减法没有截断问题。起点 L(n) 代表零剩余类。",
+      "clause": "period",
+      "conclusion": "将起点和匹配倍数同时加 L(n)，或从平移后的匹配中减 L(n)，保持整除与端点关系，所以 f 在同一剩余类相同。",
+      "definitions": "Finset.range n 恰含 0 到 n−1，按 i+1 折叠最小公倍数即得到原文的 lcm(1,…,n)。",
+      "dependencies": "Lean 片段用 Mathlib 的 Finset.range 和 Finset.lcm 表示周期。周期性由上述双向平移得到。",
+      "hypotheses": "对每个 k∈{1,…,n}，k 整除 L(n)。参与猜想的 n≥2，故 L(n) 为正。",
+      "nonvacuity": "每个参与折叠的 i+1 都为正，最小公倍数为正。由此既有正起点代表元也有正的平均分母。",
+      "quantifiers": "对每个 n 定义一个周期函数值。固定 n 后，平移起点适用于每个长度和每组匹配。",
+      "scope_and_credit": "原刊第 147 页明确给出整除周期。求整周期平均只需要 L(n) 是一个周期，允许存在更小的周期。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零剩余类由 m=L(n) 计一次。即使 L(n)=1，这个写法也恰好有一个求和项，分母为一。",
+      "clause": "mean",
+      "conclusion": "逐项转成实数再求和，最后除以相同 L(n)，得到双语公式与原刊第 158 页左侧的整周期算术平均。",
+      "definitions": "Fin (period n) 的索引值从零开始。i.val+1 给出求和起点，Finset.univ 包含这些索引的全体。",
+      "dependencies": "Finset.univ 和自然数到实数的强制转换保证完整计数和实数除法。此处取平均无需使用原论文的任一估计。",
+      "hypotheses": "周期值是正自然数，转换为实数后仍为正。每个 f 值以实际匹配的最短长度定义。",
+      "nonvacuity": "L(n)≥1 使有限和具有至少一项。每项的最短长度存在，且强于零长度，因此实数平均定义良好。",
+      "quantifiers": "对每个固定 n，平均遍历 1 至 L(n) 的全部正整数起点各一次。每次取相应起点各自的最短长度。",
+      "scope_and_credit": "完整平均公式出自 Erdős 和 Pomerance 的第 5 节。最坏起点与对角起点分别属于同论文的其他提问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若原文的渐近门槛小于 2，可提高至 2。n=2 在门槛选为 2 时仍属于全称结论范围。",
+      "clause": "eventual-quantifiers",
+      "conclusion": "证明该目标需要一组全局常数与最终上界。证明其否定须对任意正 C、γ 和任意 N≥2 找到 n≥N 违反上界。",
+      "definitions": "原文的 Vinogradov 符号以一个固定乘法常数 C 展开，for some γ>0 则直接对应 Lean 的外层存在量词。",
+      "dependencies": "量词直接作用于单一闭合 Prop 中的实数与自然数，无需引入或选择外部的渐近常数。",
+      "hypotheses": "Lean 同时要求 0<C、0<γ、2≤N。对 n 唯一的额外前件 N≤n 刻画原文的充分大范围。",
+      "nonvacuity": "自然数尾集含 N 本身以及任意更大自然数。选择有限门槛不能排除所有输入或仅保留有限实例。",
+      "quantifiers": "一次选定正实数 C、γ，再选定统一门槛 N，之后对每一个 n≥N 都要成立。门槛允许依赖所选常数。",
+      "scope_and_credit": "这是原刊第 158 页末明确猜想的真假判定。第 147 页问题 3 还允许更一般的估计任务。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等号属于满足猜想的情形。否定中的违例需要 A(n) 严格大于该右侧，且任给门槛都要能找到。",
+      "clause": "upper-bound",
+      "conclusion": "Lean 的非严格不等式逐项展开为 A(n) ≤ C n (log n)^γ，保留原文对平均增长的上界方向。",
+      "definitions": "mean n 是整周期平均，(n : ℝ) 是实数尺度因子，Real.rpow 表示正实数底的实指数幂。",
+      "dependencies": "此处依赖 Mathlib 实数乘法、Real.log 和 Real.rpow 的定义。定理 6 的较弱估计没有用作 Lean 前提。",
+      "hypotheses": "n≥2 保证自然对数为正。C 和 γ 均为正，使右侧成为可比较的实数上界。",
+      "nonvacuity": "平均以正周期为分母，实幂以正值为底。所有满足门槛的 n 都会产生实际可检验的上界。",
+      "quantifiers": "不等式对门槛内每个 n 成立，右侧的 C 与 γ 来自同一外层存在量词。求平均的 m 已由有限和绑定。",
+      "scope_and_credit": "原刊第 5 节定理 5 给下界，定理 6 的上界含有增长快于任意固定对数幂的因子，两者都只部分回答本题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 与 n=1 无需检验。所检验范围的对数底数为正，也就避开零的实指数幂边界。",
+      "clause": "natural-logarithm",
+      "conclusion": "用自然对数固定表示后给出所需的实数幂。若改用任一固定的大于一的底，常数比例的 γ 次幂可吸收进 C。",
+      "definitions": "Real.log 是自然对数，Real.rpow 允许任意正实数指数，这与双语假设及原刊增长级别一致。",
+      "dependencies": "该符号只使用 Mathlib 的实对数与实指数幂。换底等价以底固定和 C 可自由选取为前提。",
+      "hypotheses": "整数 n 先转为实数，再取自然对数。由于 N≥2 且 n≥N，对数的输入大于 1。",
+      "nonvacuity": "在 n=N≥2 和每个更大的 n，Real.log (n : ℝ) 为正，且整个幂因子给出有限正实数。",
+      "quantifiers": "自然对数用在每一个达到统一门槛的 n 上，实指数 γ 对全部这些整数共用同一个值。",
+      "scope_and_credit": "自然对数的说明明确了原刊对数幂的约定。后续差值论文使用对数的事实不会提供本题的平均上界。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9c4d6740b5d0072c493715efd4f58792f152a267e8167f63badeb10555fc1e33",
+  "repository": "lean4human/L4H-20261214-055559-2B2F-ErdosPomeranceMeanIntervalLengthForDistinctMultiples",
+  "reviewer_operation": "site-review-tJRfBUJgJvRbtXW6F_qlygqOtFPA4BxofNqkYSsZtq4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "目读固定原刊 PDF 第 1 页和第 12 页。印本第 147 页定义 f(n,m) 并说明周期，第 158 页以 We conjecture that 引出整周期平均的 Vinogradov 上界，末尾量化某个正实指数。展开隐含常数和最终性，恰得冻结命题。定理 5 的正对数幂下界约束可能的指数，定理 6 的上界因子为 exp((β+o(1)) log n/log log n)，增长快于每个固定对数幂。固定 E711 文件的两个声明分别处理最坏值和差值，van Doorn 定理 1 完整回答差值发散。已核固定资料未给出本项完整证明或否证。真正回答本项的形式化交付须由同一冻结目标的证明或否证及正式题仓回执支持。",
+  "source_digest": "9eec30c187ef8287e379b7fa3317af1b8affe9c3094ab09589551c7e0e274e09",
+  "target_id": "proposition"
+}
