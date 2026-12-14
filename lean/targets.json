@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-055559-2B2F-ErdosPomeranceMeanIntervalLengthForDistinctMultiples",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cc1e29fe9f6a006f0368e0e64d9e4dfbe76fc16a4f26d7f235b4e1350f55ad14",
+      "source": {
+        "revision": "ce16f7d90ce34e1381f9f1cf61a62a5819d3aa18",
+        "path": "README.md",
+        "sha256": "740e584e0aee57da1e959198e215597e8b9e2f8f5c6d6f921de537566750f60c",
+        "authors": [
+          "Paul Erdős",
+          "Carl Pomerance"
+        ],
+        "locator": "Section 5, printed page 158, conjecture following the proof of Theorem 6. Section 1, printed page 147, definition of the matching length and its period, and Problem 3.",
+        "prior_credit": "Erdős and Pomerance posed the conjecture and established lower and upper bounds for the periodic mean in Theorems 5 and 6, respectively."
+      },
+      "reading": {
+        "en": {
+          "statement": "For positive integers $n$ and $m$, let $f(n,m)$ be the least nonnegative integer $\\ell$ such that the interval $(m,m+\\ell]$ contains pairwise distinct integers $a_1,\\ldots,a_n$ with $i\\mid a_i$ for every $1\\le i\\le n$.\n\nLet $L(n)=\\operatorname{lcm}(1,\\ldots,n)$. The value of $f(n,m)$ depends only on the residue of $m$ modulo $L(n)$. Define the average over a full period by\n$$\nA(n)=\\frac{1}{L(n)}\\sum_{m=1}^{L(n)} f(n,m).\n$$\n\nDo there exist real constants $C>0$ and $\\gamma>0$ and an integer $N\\ge 2$ such that the following bound holds for every integer $n\\ge N$?\n$$\nA(n)\\le C\\,n(\\log n)^\\gamma.\n$$",
+          "title": "Erdős and Pomerance’s conjecture on the mean interval length for matching distinct multiples",
+          "value": "The conjecture asks whether the expected minimum matching length for a uniform starting residue is at most linear in the number of divisors times a fixed power of its logarithm."
+        },
+        "zh": {
+          "statement": "给定正整数 $n$ 和 $m$，令 $f(n,m)$ 为最小的非负整数 $\\ell$，使左开右闭区间 $(m,m+\\ell]$ 中有两两不同的整数 $a_1,\\ldots,a_n$，且对每个 $1\\le i\\le n$ 都有 $i\\mid a_i$。\n\n令 $L(n)=\\operatorname{lcm}(1,\\ldots,n)$。$f(n,m)$ 的值仅由 $m$ 模 $L(n)$ 的剩余类决定。定义整周期平均值\n$$\nA(n)=\\frac{1}{L(n)}\\sum_{m=1}^{L(n)} f(n,m).\n$$\n\n是否存在实数常数 $C>0$、$\\gamma>0$ 和整数 $N\\ge 2$，使每个整数 $n\\ge N$ 都满足以下不等式？\n$$\nA(n)\\le C\\,n(\\log n)^\\gamma\n$$",
+          "title": "埃尔德什与波梅兰斯的互异倍数匹配区间平均长度猜想",
+          "value": "猜想询问起点剩余类均匀分布时，最短匹配区间长度的期望是否至多为除数个数乘以其对数的固定次幂，再乘以一个统一常数。"
+        }
+      }
+    }
+  }
 }
