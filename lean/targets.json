@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "cc1e29fe9f6a006f0368e0e64d9e4dfbe76fc16a4f26d7f235b4e1350f55ad14",
-      "source": {
-        "revision": "e2ad499ea64837c6ee1395856377ba628e950c69",
-        "path": "README.md",
-        "sha256": "9eec30c187ef8287e379b7fa3317af1b8affe9c3094ab09589551c7e0e274e09",
-        "authors": [
-          "Paul Erdős",
-          "Carl Pomerance"
-        ],
-        "locator": "Section 5, printed page 158, conjecture following the proof of Theorem 6. Section 1, printed page 147, definition of the matching length and its period, and Problem 3.",
-        "prior_credit": "Erdős and Pomerance posed the conjecture and established lower and upper bounds for the periodic mean in Theorems 5 and 6, respectively."
-      },
       "reading": {
         "en": {
           "statement": "For positive integers $n$ and $m$, let $f(n,m)$ be the least nonnegative integer $\\ell$ such that the interval $(m,m+\\ell]$ contains pairwise distinct integers $a_1,\\ldots,a_n$ with $i\\mid a_i$ for every $1\\le i\\le n$.\n\nLet $L(n)=\\operatorname{lcm}(1,\\ldots,n)$. The value of $f(n,m)$ depends only on the residue of $m$ modulo $L(n)$. Define the average over a full period by\n$$\nA(n)=\\frac{1}{L(n)}\\sum_{m=1}^{L(n)} f(n,m).\n$$\n\nDo there exist real constants $C>0$ and $\\gamma>0$ and an integer $N\\ge 2$ such that the following bound holds for every integer $n\\ge N$?\n$$\nA(n)\\le C\\,n(\\log n)^\\gamma.\n$$",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与波梅兰斯的互异倍数匹配区间平均长度猜想",
           "value": "猜想询问起点剩余类均匀分布时，最短匹配区间长度的期望是否至多为除数个数乘以其对数的固定次幂，再乘以一个统一常数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "区间保留右端点。L(n) 同时充当正的求和上限及分母，起点 L(n) 代表零剩余类。n=0、1 在渐近门槛外。",
+        "correspondence": {
+          "conclusion": "整周期实数平均最终至多为 C 乘以 n 及其自然对数的 γ 次幂，紧随正性条件保留其上界方向。",
+          "correspondence": "英文和中文都保留右闭端点、从 1 到 L(n) 的求和、先选 C 与 γ 再约束所有充分大的 n。冻结 Lean 对应同一命题。",
+          "definitions": "Fin n 以索引加一编码除数，单射编码互异，自然数下确界取得最短可行长度，Finset.lcm 给出周期。",
+          "hypotheses": "原刊的正起点由求和范围保证。存在同一组正实数常数并从统一自然数门槛开始，门槛至少 2。",
+          "reviewer": "site-review-tJRfBUJgJvRbtXW6F_qlygqOtFPA4BxofNqkYSsZtq4",
+          "scope": "本条覆盖问题 3 的明确对数幂猜想。定理 5、6 是该平均值的部分结果。另两条 E711 声明和差值解答处理不同的统计量。",
+          "source_statement": "Erdős 与 Pomerance 的 1980 年原刊第 1 节第 147 页定义长度和周期并提出问题 3。第 5 节第 158 页在定理 6 后明确提出整周期均值的对数幂上界猜想。"
+        },
+        "dependencies": "冻结文件只导入 Mathlib。对定理类型的对应作静态审查，Lean elaboration、目标准入和证明验收由题仓正式 CI 提供。",
+        "domains": "匹配长度、起点、索引、阈值采用自然数。起点 m≥1 且倍数大于 m，故整数见证与自然数见证等价。平均、系数及指数采用实数。",
+        "evidence": {
+          "audit_sha256": "ae02e40d013b26542e2b6e0b256bc313111f490d978a6cbc76b3a304e7497fe6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9c4d6740b5d0072c493715efd4f58792f152a267e8167f63badeb10555fc1e33"
+        },
+        "nonvacuity": "匹配 k(m+1) 给每个 n、m 提供可行长度 n(m+1)。自然数良序确保最小元，周期为正且 n≥N 含无限多项。",
+        "preparer": "site-publication-e2ad499ea64837c6ee1395856377ba628e950c69",
+        "reviewer": "site-review-tJRfBUJgJvRbtXW6F_qlygqOtFPA4BxofNqkYSsZtq4",
+        "source_sha256": "9eec30c187ef8287e379b7fa3317af1b8affe9c3094ab09589551c7e0e274e09",
+        "target_digest": "cc1e29fe9f6a006f0368e0e64d9e4dfbe76fc16a4f26d7f235b4e1350f55ad14"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Carl Pomerance"
+        ],
+        "locator": "Section 5, printed page 158, conjecture following the proof of Theorem 6. Section 1, printed page 147, definition of the matching length and its period, and Problem 3.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Pomerance posed the conjecture and established lower and upper bounds for the periodic mean in Theorems 5 and 6, respectively.",
+        "revision": "e2ad499ea64837c6ee1395856377ba628e950c69",
+        "sha256": "9eec30c187ef8287e379b7fa3317af1b8affe9c3094ab09589551c7e0e274e09"
+      },
+      "state": "ready",
+      "target_digest": "cc1e29fe9f6a006f0368e0e64d9e4dfbe76fc16a4f26d7f235b4e1350f55ad14"
     }
   }
 }

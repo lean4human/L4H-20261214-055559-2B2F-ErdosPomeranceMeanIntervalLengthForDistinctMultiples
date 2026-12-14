@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $n$ and $m$, let $f(n,m)$ be the least nonnegative integer $\\ell$ such that the interval $(m,m+\\ell]$ contains pairwise distinct integers $a_1,\\ldots,a_n$ with $i\\mid a_i$ for every $1\\le i\\le n$.",
+      "id": "matching",
+      "lean_fragment": "let hasMatching : ℕ → ℕ → ℕ → Prop := fun n m len =>\n  ∃ a : Fin n → ℕ,\n    Function.Injective a ∧\n      ∀ i : Fin n, m < a i ∧ a i ≤ m + len ∧ (i.val + 1) ∣ a i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "令 $f(n,m)$ 为最小的非负整数 $\\ell$",
+      "id": "minimum",
+      "lean_fragment": "let f : ℕ → ℕ → ℕ := fun n m =>\n  sInf { len : ℕ | hasMatching n m len }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $L(n)=\\operatorname{lcm}(1,\\ldots,n)$. The value of $f(n,m)$ depends only on the residue of $m$ modulo $L(n)$.",
+      "id": "period",
+      "lean_fragment": "let period : ℕ → ℕ := fun n =>\n  (Finset.range n).lcm (fun i => i + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "定义整周期平均值\n$$\nA(n)=\\frac{1}{L(n)}\\sum_{m=1}^{L(n)} f(n,m).\n$$",
+      "id": "mean",
+      "lean_fragment": "let mean : ℕ → ℝ := fun n =>\n  (Finset.univ.sum (fun i : Fin (period n) => (f n (i.val + 1) : ℝ))) /\n    (period n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist real constants $C>0$ and $\\gamma>0$ and an integer $N\\ge 2$ such that the following bound holds for every integer $n\\ge N$?",
+      "id": "eventual-quantifiers",
+      "lean_fragment": "∃ C γ : ℝ, 0 < C ∧ 0 < γ ∧\n  ∃ N : ℕ, 2 ≤ N ∧ ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(n)\\le C\\,n(\\log n)^\\gamma\n$$",
+      "id": "upper-bound",
+      "lean_fragment": "mean n ≤ C * (n : ℝ) * Real.rpow (Real.log (n : ℝ)) γ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "这里 $\\log$ 表示自然对数。",
+      "id": "natural-logarithm",
+      "lean_fragment": "Real.rpow (Real.log (n : ℝ)) γ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e2ad499ea64837c6ee1395856377ba628e950c69",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the least right-closed matching length and averages it over one full period. It asks for an eventual bound by the number of prescribed divisors times a fixed positive power of its logarithm, up to a constant factor.",
+      "credit": "Paul Erdős and Carl Pomerance posed the conjecture in their 1980 paper. Their Theorems 5 and 6 give a lower bound and an upper bound for the periodic mean, respectively.",
+      "motivation": "A full-period average measures the minimum matching length for a uniformly chosen starting residue. The conjecture asks how much this expected length can exceed the number of prescribed divisors.",
+      "statement": "For positive integers $n$ and $m$, let $f(n,m)$ be the least nonnegative integer $\\ell$ such that the interval $(m,m+\\ell]$ contains pairwise distinct integers $a_1,\\ldots,a_n$ with $i\\mid a_i$ for every $1\\le i\\le n$.\n\nLet $L(n)=\\operatorname{lcm}(1,\\ldots,n)$. The value of $f(n,m)$ depends only on the residue of $m$ modulo $L(n)$. Define the average over a full period by\n$$\nA(n)=\\frac{1}{L(n)}\\sum_{m=1}^{L(n)} f(n,m).\n$$\n\nDo there exist real constants $C>0$ and $\\gamma>0$ and an integer $N\\ge 2$ such that the following bound holds for every integer $n\\ge N$?\n$$\nA(n)\\le C\\,n(\\log n)^\\gamma.\n$$",
+      "title": "Erdős and Pomerance’s conjecture on the mean interval length for matching distinct multiples"
+    },
+    "zh": {
+      "contribution": "Lean 目标定义左开右闭区间的最短匹配长度，并对一个完整周期取平均。它询问在充分大时，平均长度能否由规定的除数个数乘以其对数的固定正幂及统一常数控制。",
+      "credit": "Paul Erdős 与 Carl Pomerance 在 1980 年的论文里提出这项猜想。他们的定理 5 和定理 6 分别给出整周期平均值的下界和上界。",
+      "motivation": "在一个周期里均匀选取起点，可以用最短匹配长度的期望来衡量全部剩余类。猜想询问这个期望比规定的除数个数至多多出多大的因子。",
+      "statement": "给定正整数 $n$ 和 $m$，令 $f(n,m)$ 为最小的非负整数 $\\ell$，使左开右闭区间 $(m,m+\\ell]$ 中有两两不同的整数 $a_1,\\ldots,a_n$，且对每个 $1\\le i\\le n$ 都有 $i\\mid a_i$。\n\n令 $L(n)=\\operatorname{lcm}(1,\\ldots,n)$。$f(n,m)$ 的值仅由 $m$ 模 $L(n)$ 的剩余类决定。定义整周期平均值\n$$\nA(n)=\\frac{1}{L(n)}\\sum_{m=1}^{L(n)} f(n,m).\n$$\n\n是否存在实数常数 $C>0$、$\\gamma>0$ 和整数 $N\\ge 2$，使每个整数 $n\\ge N$ 都满足以下不等式？\n$$\nA(n)\\le C\\,n(\\log n)^\\gamma\n$$",
+      "title": "埃尔德什与波梅兰斯的互异倍数匹配区间平均长度猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-055559-2B2F-ErdosPomeranceMeanIntervalLengthForDistinctMultiples",
+  "review_scope": {
+    "boundary_cases": "区间保留右端点。L(n) 同时充当正的求和上限及分母，起点 L(n) 代表零剩余类。n=0、1 在渐近门槛外。",
+    "correspondence": {
+      "conclusion": "整周期实数平均最终至多为 C 乘以 n 及其自然对数的 γ 次幂，紧随正性条件保留其上界方向。",
+      "correspondence": "英文和中文都保留右闭端点、从 1 到 L(n) 的求和、先选 C 与 γ 再约束所有充分大的 n。冻结 Lean 对应同一命题。",
+      "definitions": "Fin n 以索引加一编码除数，单射编码互异，自然数下确界取得最短可行长度，Finset.lcm 给出周期。",
+      "hypotheses": "原刊的正起点由求和范围保证。存在同一组正实数常数并从统一自然数门槛开始，门槛至少 2。",
+      "reviewer": "site-review-tJRfBUJgJvRbtXW6F_qlygqOtFPA4BxofNqkYSsZtq4",
+      "scope": "本条覆盖问题 3 的明确对数幂猜想。定理 5、6 是该平均值的部分结果。另两条 E711 声明和差值解答处理不同的统计量。",
+      "source_statement": "Erdős 与 Pomerance 的 1980 年原刊第 1 节第 147 页定义长度和周期并提出问题 3。第 5 节第 158 页在定理 6 后明确提出整周期均值的对数幂上界猜想。"
+    },
+    "dependencies": "冻结文件只导入 Mathlib。对定理类型的对应作静态审查，Lean elaboration、目标准入和证明验收由题仓正式 CI 提供。",
+    "domains": "匹配长度、起点、索引、阈值采用自然数。起点 m≥1 且倍数大于 m，故整数见证与自然数见证等价。平均、系数及指数采用实数。",
+    "nonvacuity": "匹配 k(m+1) 给每个 n、m 提供可行长度 n(m+1)。自然数良序确保最小元，周期为正且 n≥N 含无限多项。",
+    "preparer": "site-publication-e2ad499ea64837c6ee1395856377ba628e950c69",
+    "reviewer": "site-review-tJRfBUJgJvRbtXW6F_qlygqOtFPA4BxofNqkYSsZtq4",
+    "source_sha256": "9eec30c187ef8287e379b7fa3317af1b8affe9c3094ab09589551c7e0e274e09",
+    "target_digest": "cc1e29fe9f6a006f0368e0e64d9e4dfbe76fc16a4f26d7f235b4e1350f55ad14"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Carl Pomerance"
+    ],
+    "locator": "Section 5, printed page 158, conjecture following the proof of Theorem 6. Section 1, printed page 147, definition of the matching length and its period, and Problem 3.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Pomerance posed the conjecture and established lower and upper bounds for the periodic mean in Theorems 5 and 6, respectively.",
+    "revision": "e2ad499ea64837c6ee1395856377ba628e950c69",
+    "sha256": "9eec30c187ef8287e379b7fa3317af1b8affe9c3094ab09589551c7e0e274e09"
+  },
+  "source_digest": "9eec30c187ef8287e379b7fa3317af1b8affe9c3094ab09589551c7e0e274e09",
+  "sources": {
+    "README.md": {
+      "sha256": "9eec30c187ef8287e379b7fa3317af1b8affe9c3094ab09589551c7e0e274e09"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet hasMatching : ℕ → ℕ → ℕ → Prop := fun n m len =>\n  ∃ a : Fin n → ℕ,\n    Function.Injective a ∧\n      ∀ i : Fin n, m < a i ∧ a i ≤ m + len ∧ (i.val + 1) ∣ a i\nlet f : ℕ → ℕ → ℕ := fun n m =>\n  sInf { len : ℕ | hasMatching n m len }\nlet period : ℕ → ℕ := fun n =>\n  (Finset.range n).lcm (fun i => i + 1)\nlet mean : ℕ → ℝ := fun n =>\n  (Finset.univ.sum (fun i : Fin (period n) => (f n (i.val + 1) : ℝ))) /\n    (period n : ℝ)\n∃ C γ : ℝ, 0 < C ∧ 0 < γ ∧\n  ∃ N : ℕ, 2 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n    mean n ≤ C * (n : ℝ) * Real.rpow (Real.log (n : ℝ)) γ\n\n)\n",
+    "state": "preparing",
+    "target_digest": "cc1e29fe9f6a006f0368e0e64d9e4dfbe76fc16a4f26d7f235b4e1350f55ad14"
+  },
+  "target_id": "proposition"
+}
