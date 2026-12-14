@@ -29,3 +29,39 @@ The portal freezes the statement below and registers the exact [Lean target](../
 ## Definitions and assumptions
 
     Here $\log$ denotes the natural logarithm.
+
+## Source attribution
+
+Authors: Paul Erdős, Carl Pomerance
+
+Location: Section 5, printed page 158, conjecture following the proof of Theorem 6. Section 1, printed page 147, definition of the matching length and its period, and Problem 3.
+
+Erdős and Pomerance posed the conjecture and established lower and upper bounds for the periodic mean in Theorems 5 and 6, respectively.
+
+Previous manuscript commit: `ce16f7d90ce34e1381f9f1cf61a62a5819d3aa18`
+
+## 中文题名
+
+埃尔德什与波梅兰斯的互异倍数匹配区间平均长度猜想
+
+## 中文题面
+
+给定正整数 $n$ 和 $m$，令 $f(n,m)$ 为最小的非负整数 $\ell$，使左开右闭区间 $(m,m+\ell]$ 中有两两不同的整数 $a_1,\ldots,a_n$，且对每个 $1\le i\le n$ 都有 $i\mid a_i$。
+
+令 $L(n)=\operatorname{lcm}(1,\ldots,n)$。$f(n,m)$ 的值仅由 $m$ 模 $L(n)$ 的剩余类决定。定义整周期平均值
+$$
+A(n)=\frac{1}{L(n)}\sum_{m=1}^{L(n)} f(n,m).
+$$
+
+是否存在实数常数 $C>0$、$\gamma>0$ 和整数 $N\ge 2$，使每个整数 $n\ge N$ 都满足以下不等式？
+$$
+A(n)\le C\,n(\log n)^\gamma
+$$
+
+## 中文假设
+
+这里 $\log$ 表示自然对数。
+
+## 中文来源说明
+
+Paul Erdős 与 Carl Pomerance，《为不超过给定上限的自然数在另一个区间中匹配互异倍数》，Indagationes Mathematicae，第 42 卷，1980 年，第 147–161 页。第 5 节，印本第 158 页，定理 6 证明后的猜想。第 1 节，印本第 147 页，匹配长度及周期的定义与问题 3。
